@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA GYM - El Templo del Rendimiento</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html" id="nav-logo-home">
+                <img src="img/logo.png" alt="Nova Gym Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio" class="active">INICIO</a></li>
+                <li><a href="#plataforma">PLATAFORMA</a></li>
+                <li><a href="#membresias">MEMBRESÍAS</a></li>
+                <li><a href="#galeria">GALERÍA</a></li>
+                <li><a href="#pqr">PQR</a></li>
+            </ul>
+        </nav>
+        <div class="header-auth">
+            <button type="button" id="btn-open-login" class="btn-login-link" style="background:none; border:none; cursor:pointer;">INICIAR SESIÓN</button>
+            <button type="button" id="btn-open-register" class="btn-register-nav">REGISTRARSE</button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL / HOME -->
+    <main id="main-home-view">
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-tag">— EL TEMPLO DEL RENDIMIENTO</span>
+                
+                <h1 class="hero-title">
+                    FORJA TU<br>
+                    <span class="gradient-text">DESTINO</span>
+                </h1>
+
+                <p class="hero-description">
+                    Entrena en un ecosistema de alto rendimiento diseñado para superar tus límites. B&W estética, entrenadores élite y tecnología para gestionar cada paso de tu evolución.
+                </p>
+
+                <div class="hero-buttons">
+                    <button type="button" id="btn-hero-start" class="btn btn-primary-gradient">COMENZAR AHORA</button>
+                    <a href="galeria.html" class="btn btn-outline">VER INSTALACIONES</a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div class="metric-item">
+                        <span class="metric-number">15+</span>
+                        <span class="metric-label">CLASES SEMANALES</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">10+</span>
+                        <span class="metric-label">ENTRENADORES PRO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-container">
+                <div class="image-overlay-blend"></div>
+                <img src="img/hero-athlete.jpg" alt="Atleta Nova Gym" class="hero-image">
+            </div>
+        </section>
+
+        <!-- SECCIÓN TECNOLOGÍA PROPIA: TRES ROLES (Informativa) -->
+        <section id="plataforma" class="platform-section">
+            <div class="platform-header">
+                <span class="platform-tag">— TECNOLOGÍA PROPIA</span>
+                <h2 class="platform-title">
+                    UNA PLATAFORMA, TRES<br>
+                    <span class="gradient-text">ROLES</span>
+                </h2>
+                <p class="platform-subtitle">
+                    Gestionamos cada aspecto de NOVA Gym de manera digital e integrada para brindarte la mejor experiencia técnica y humana.
+                </p>
+            </div>
+
+            <div class="platform-cards-container">
+                <!-- TARJETA 1 -->
+                <div class="platform-card">
+                    <div class="card-icon-wrapper">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <h3 class="card-title">PORTAL DE CLIENTES</h3>
+                    <p class="card-desc">
+                        Reserva clases, monitorea tus marcas de fuerza, realiza pagos y sigue tu rutina desde tu teléfono.
+                    </p>
+                    <span class="card-info-badge">Módulo Privado / Requiere Login</span>
+                </div>
+
+                <!-- TARJETA 2 -->
+                <div class="platform-card">
+                    <div class="card-icon-wrapper">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3 class="card-title">DASHBOARD DE COACHES</h3>
+                    <p class="card-desc">
+                        Diseña entrenamientos, asigna cargas a tus alumnos y gestiona tu agenda de asesorías en tiempo real.
+                    </p>
+                    <span class="card-info-badge">Módulo Privado / Requiere Login</span>
+                </div>
+
+                <!-- TARJETA 3 -->
+                <div class="platform-card">
+                    <div class="card-icon-wrapper">
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <h3 class="card-title">CHECK-IN DE RECEPCIÓN</h3>
+                    <p class="card-desc">
+                        Registro express con código QR, validación de acceso rápido y control de aforo instantáneo.
+                    </p>
+                    <span class="card-info-badge">Módulo Privado / Requiere Login</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== VISTA ROL 1: PORTAL DE CLIENTES ==================== -->
+    <div id="view-role-client" class="role-dashboard-view hidden">
+        <aside class="dashboard-sidebar">
+            <span class="sidebar-top-title">MEMBRESÍA: ACTIVA</span>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="sidebar-link active-link" data-logout="true">CERRAR SESIÓN</a></li>
+                <li><a href="#" class="sidebar-link">MI MEMBRESÍA</a></li>
+                <li><a href="#" class="sidebar-link">HISTORIAL DE ASISTENCIAS</a></li>
+                <li><a href="#" class="sidebar-link">NOVEDADES Y AVISOS</a></li>
+            </ul>
+        </aside>
+        <section class="dashboard-content">
+            <span class="dashboard-subtitle-top">PORTAL CLIENTE</span>
+            <h2 class="dashboard-title">¡HOLA, ANDRÉS CHAPARRO!</h2>
+            <p class="dashboard-desc">Estado de tu cuenta y registro de accesos biométricos.</p>
+
+            <div class="dashboard-cards-grid">
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">MI MEMBRESÍA</h4>
+                    <p class="dash-card-text"><strong>PLAN PRO MENSUAL</strong><br><br>18 DÍAS RESTANTES<br>VENCE: 15/10/2026</p>
+                    <button class="btn-dash-action">RENOVAR PLAN</button>
+                </div>
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">ACCESO BIOMÉTRICO</h4>
+                    <p class="dash-card-text"><span class="green-dot">●</span> HUELLA REGISTR.<br>ULTIMO INGRESO: HOY - 07:15 AM<br><br>14 VISITAS/MES</p>
+                    <div class="fingerprint-icon-box">👆</div>
+                </div>
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">NOVEDADES Y AVISOS</h4>
+                    <p class="dash-card-text">MANTENIMIENTO<br><br>HORARIO FESTIVO</p>
+                    <button class="btn-dash-action">VER TODO LOS AVISOS</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== VISTA ROL 2: DASHBOARD DE COACHES ==================== -->
+    <div id="view-role-coach" class="role-dashboard-view hidden">
+        <aside class="dashboard-sidebar">
+            <span class="sidebar-top-title">ROL: COACH</span>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="sidebar-link active-link" data-logout="true">CERRAR SESIÓN</a></li>
+                <li><a href="#" class="sidebar-link">LISTA CLIENTES</a></li>
+                <li><a href="#" class="sidebar-link">ASISTENCIAS</a></li>
+                <li><a href="#" class="sidebar-link">NOVEDADES</a></li>
+            </ul>
+        </aside>
+        <section class="dashboard-content">
+            <span class="dashboard-subtitle-top" style="color: var(--violet);">PANEL DEL ENTRENADOR</span>
+            <h2 class="dashboard-title">¡HOLA, COACH ÉLITE!</h2>
+            <p class="dashboard-desc">Gestión de clientes, control de ingresos y registro de novedades</p>
+
+            <div class="dashboard-cards-grid">
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">ASISTENCIAS HOY</h4>
+                    <p class="dash-card-text">42 CLIENTES INGRESADOS:<br><br>ULTIMO INGRESO: 5 MINUTOS</p>
+                    <button class="btn-dash-action">VER LISTA</button>
+                </div>
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">NOVEDADES / REPO.</h4>
+                    <p class="dash-card-text">2 PENDIENTES<br><br>1 MANTENIMIENTO REGISTRADO</p>
+                    <button class="btn-dash-action">CREAR NOVEDAD</button>
+                </div>
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">BUSCAR CLIENTE</h4>
+                    <p class="dash-card-text">[BUSCAR DOC/NOM]<br><br>ESTADO: VERIF. MEMBRESÍA</p>
+                    <button class="btn-dash-action">CONSULTAR</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== VISTA ROL 3: MÓDULO DE RECEPCIÓN ==================== -->
+    <div id="view-role-reception" class="role-dashboard-view hidden">
+        <aside class="dashboard-sidebar">
+            <span class="sidebar-top-title">ROL: RECEPCIÓN</span>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="sidebar-link active-link" data-logout="true">CERRAR SESIÓN</a></li>
+                <li><a href="#" class="sidebar-link">CHECK-IN</a></li>
+                <li><a href="#" class="sidebar-link">MEMBRESIA</a></li>
+                <li><a href="#" class="sidebar-link">PAGOS</a></li>
+                <li><a href="#" class="sidebar-link">NOVEDADES</a></li>
+            </ul>
+        </aside>
+        <section class="dashboard-content">
+            <span class="dashboard-subtitle-top">MODULO DE RECEPCIÓN Y ACCESO</span>
+            <h2 class="dashboard-title">¡HOLA, PERSONAL DE RECEPCIÓN!</h2>
+            <p class="dashboard-desc">Control de entrada biométrica y registro de pagos.</p>
+
+            <div class="dashboard-cards-grid">
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">LECTOR BIOMÉTRICO</h4>
+                    <p class="dash-card-text">[COLOCAR HUELLA]<br><br>ESTADO: LISTO PARA LECTURA</p>
+                    <button class="btn-dash-action">VALIDAR ACCESO</button>
+                </div>
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">REGISTRAR PAGO</h4>
+                    <p class="dash-card-text">[Nº DOCUMENTO]<br><br>SELECCIONAR PLAN: MENSUAL/ ANUAL</p>
+                    <button class="btn-dash-action">REGISTRAR PAGO</button>
+                </div>
+                <div class="dash-card">
+                    <h4 class="dash-card-heading">REGISTRAR NOVEDAD</h4>
+                    <p class="dash-card-text">[TIPO DE AVISO]<br><br>[REPORTER FALLO O NOVEDAD]</p>
+                    <button class="btn-dash-action">GUARDAR AVISO</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL REGISTRO -->
+    <div id="modal-register-overlay" class="modal-overlay">
+        <div class="hero-modal-card">
+            <button type="button" id="btn-close-register" class="modal-close">&times;</button>
+            <div id="modal-form-step">
+                <div class="modal-header"><span class="modal-title-top">INGRESA TUS DATOS</span></div>
+                <form id="form-registro-datos" class="modal-form">
+                    <div id="selected-plan-badge" class="plan-selected-tag">PLAN SELECCIONADO: NINGUNO</div>
+                    <div class="form-group"><label>NOMBRE</label><input type="text" placeholder="XXXXXXXXX" required></div>
+                    <div class="form-group"><label>CORREO</label><input type="email" placeholder="XXXXXXXXX" required></div>
+                    <div class="form-group"><label>TELÉFONO</label><input type="text" placeholder="XXXXXXXXX" required></div>
+                    <div class="form-row-double">
+                        <div class="form-group type-col"><label>TIPO</label><select class="form-select-custom"><option value="CC">C.C.</option><option value="TI">T.I.</option><option value="CE">C.E.</option></select></div>
+                        <div class="form-group doc-col"><label>DOCUMENTO</label><input type="text" placeholder="XXXXXXXXX" required></div>
+                    </div>
+                    <div class="form-group"><label>CONTRASEÑA</label><input type="password" placeholder="XXXXXXXXX" required></div>
+                    <div class="form-checkbox-group"><input type="checkbox" id="terms" checked><label for="terms">ACEPTO TÉRMINOS Y CONDICIONES</label></div>
+                    <button type="submit" class="btn-modal-submit">INGRESAR DATOS</button>
+                </form>
+            </div>
+            <div id="modal-success-step" class="modal-success-container hidden">
+                <h3 class="success-title">REGISTRO EXITOSO</h3>
+                <p class="success-subtitle">TUS DATOS HAN SIDO<br>REGISTRADOS CORRECTAMENTE</p>
+                <button type="button" id="btn-switch-to-login" class="btn-modal-submit btn-success-login">INICIAR SESIÓN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN (CON SELECTOR DE ROL PARA DEMO SENA) -->
+    <div id="modal-login-overlay" class="modal-overlay">
+        <div class="hero-modal-card">
+            <button type="button" id="btn-close-login" class="modal-close">&times;</button>
+            <div class="modal-header"><span class="modal-title-top">INICIAR SESIÓN (AUTENTICACIÓN)</span></div>
+            <form id="form-login-datos" class="modal-form">
+                <div class="form-group"><label>USUARIO / CORREO</label><input type="text" id="login-user" placeholder="ej. andres@novagym.com" required></div>
+                <div class="form-group"><label>CONTRASEÑA</label><input type="password" placeholder="••••••••" required></div>
+                
+                <!-- SELECTOR DE ROL PARA FACILITAR LA SUSTENTACIÓN -->
+                <div class="form-group">
+                    <label>SELECCIONAR ROL (DEMO SUSTENTACIÓN)</label>
+                    <select id="login-role-select" class="form-select-custom">
+                        <option value="client">Portal de Clientes</option>
+                        <option value="coach">Dashboard de Coaches</option>
+                        <option value="reception">Módulo de Recepción</option>
+                    </select>
+                </div>
+
+                <div class="form-forgot-container"><a href="#" class="forgot-link">¿OLVIDASTE TU CONTRASEÑA?</a></div>
+                <button type="submit" class="btn-modal-submit">ACCEDER AL SISTEMA</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/funciones.js"></script>
+</body>
+<!-- SECCIÓN PLANES DE MEMBRESÍA -->
+        <section id="membresias" class="memberships-section">
+            <div class="memberships-header">
+                <span class="memberships-tag">— UNIRSE AL TEMPLO</span>
+                <h2 class="memberships-title">
+                    PLANES DE <span class="gradient-text">MEMBRESÍA</span>
+                </h2>
+                <p class="memberships-subtitle">
+                    Sin cargos ocultos. Acceso completo a nuestras disciplinas y plataforma tecnológica NOVA.
+                </p>
+            </div>
+
+            <div class="memberships-cards-container">
+                <!-- TARJETA 1: PLAN BÁSICO -->
+                <div class="membership-card">
+                    <div class="card-plan-header">
+                        <h3 class="plan-name">PLAN BÁSICO</h3>
+                        <div class="plan-price-box">
+                            <span class="price-amount">$80.000</span>
+                            <span class="price-period">/ mes</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Ideal para entrenar a tu ritmo con acceso esencial a nuestras instalaciones y plataforma</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>La opción perfecta si buscas entrenar sin compromisos a largo plazo</span>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn btn-outline btn-plan-action" onclick="selectPlan('Plan Básico ($80.000/mes)')">SELECCIONAR PLAN</button>
+                </div>
+
+                <!-- TARJETA 2: PLAN 6 MESES (DESTACADO / RECOMENDADO) -->
+                <div class="membership-card card-featured">
+                    <div class="featured-badge">RECOMENDADO</div>
+                    <div class="card-plan-header">
+                        <h3 class="plan-name plan-name-featured">PLAN 6 MESES</h3>
+                        <div class="plan-price-box">
+                            <span class="price-amount">$420.000</span>
+                            <span class="price-period">/ 6 meses</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Diseñado para quienes buscan una transformación real con seguimiento personalizado y acceso total 24/7.</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Asegura 6 meses de entrenamiento continuo con la mejor relación costo-beneficio y beneficios exclusivos.</span>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn btn-primary-gradient btn-plan-action" onclick="selectPlan('Plan 6 Meses - PRO ($420.000)')">OBTENER PLAN PRO</button>
+                </div>
+
+                <!-- TARJETA 3: PLAN 12 MESES -->
+                <div class="membership-card">
+                    <div class="card-plan-header">
+                        <h3 class="plan-name">PLAN 12 MESES</h3>
+                        <div class="plan-price-box">
+                            <span class="price-amount">$780.000</span>
+                            <span class="price-period">/ 12 meses</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Entrena acompañado durante todo un año y maximiza tus resultados al mejor precio por persona.</span>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>La máxima experiencia NovaGym para parejas o compañeros de entrenamiento con beneficios VIP.</span>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn btn-outline btn-plan-action" onclick="selectPlan('Plan 12 Meses ($780.000)')">SELECCIONAR PLAN</button>
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN GALERÍA DE INSTALACIONES -->
+        <section id="galeria" class="gallery-section">
+            <div class="gallery-header">
+                <h2 class="gallery-title">
+                    GALERÍA <span class="gradient-text">INSTALACIONES</span>
+                </h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/scultorgym1.jpg" alt="Instalaciones NovaGym 1" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/scultorgym2.jpg" alt="Instalaciones NovaGym 2" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/scultorgym3.jpg" alt="Instalaciones NovaGym 3" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/scultorgym4.jpg" alt="Instalaciones NovaGym 4" class="gallery-img">
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN PQR -->
+        <section id="pqr" class="pqr-section">
+            <div class="pqr-content-wrapper">
+                <div class="pqr-text-side">
+                    <h2 class="pqr-main-title">PQR</h2>
+                    <span class="pqr-tag">— PETICIONES, QUEJAS Y RECLAMOS</span>
+                    <p class="pqr-description">
+                        Tu opinión impulsa nuestra evolución. Gestiona aquí cualquier solicitud, duda o reclamo sobre nuestros servicios, entrenadores o instalaciones de manera rápida y transparente.
+                    </p>
+
+                    <button type="button" id="btn-open-pqr" class="btn btn-primary-gradient pqr-action-btn">RADICAR PQR</button>
+
+                    <div class="pqr-metrics">
+                        <div class="pqr-metric-item">
+                            <span class="pqr-metric-number">24h</span>
+                            <span class="pqr-metric-label">TIEMPO DE RESPUESTA</span>
+                        </div>
+                        <div class="pqr-metric-item">
+                            <span class="pqr-metric-number">100%</span>
+                            <span class="pqr-metric-label">CASOS ATENDIDOS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pqr-image-side">
+                    <div class="pqr-image-overlay"></div>
+                    <img src="img/hero-athlete.jpg" alt="Atleta NovaGym PQR" class="pqr-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- MODAL PARA RADICAR PQR -->
+        <div id="modal-pqr-overlay" class="modal-overlay">
+            <div class="hero-modal-card">
+                <button type="button" id="btn-close-pqr" class="modal-close">&times;</button>
+                <div id="pqr-form-step">
+                    <div class="modal-header"><span class="modal-title-top">RADICAR NUEVA PQR</span></div>
+                    <form id="form-pqr-datos" class="modal-form">
+                        <div class="form-group">
+                            <label>TIPO DE SOLICITUD</label>
+                            <select class="form-select-custom" required>
+                                <option value="peticion">Petición</option>
+                                <option value="queja">Queja</option>
+                                <option value="reclamo">Reclamo</option>
+                                <option value="sugerencia">Sugerencia</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>CORREO ELECTRÓNICO</label><input type="email" placeholder="ej. correo@dominio.com" required></div>
+                        <div class="form-group"><label>DETALLE DE LA SOLICITUD</label><textarea placeholder="Describa su caso..." rows="4" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 0.8rem; border-radius: 6px; width: 100%; font-family: inherit; resize: none;" required></textarea></div>
+                        <button type="submit" class="btn-modal-submit">ENVIAR SOLICITUD</button>
+                    </form>
+                </div>
+                <div id="pqr-success-step" class="modal-success-container hidden">
+                    <h3 class="success-title">¡PQR RADICADA!</h3>
+                    <p class="success-subtitle">SU SOLICITUD HA SIDO REGISTRADA.<br>RADICADO: #NG-2026-889</p>
+                    <button type="button" id="btn-close-pqr-success" class="btn-modal-submit btn-success-login">FINALIZAR</button>
+                </div>
+            </div>
+        </div>
+        <!-- PIE DE PÁGINA (FOOTER) -->
+        <footer class="footer-section">
+            <div class="footer-container">
+                <!-- Columna 1: Enlaces rápidos -->
+                <div class="footer-col">
+                    <h3 class="footer-brand-title">NOVA GYM</h3>
+                    <h4 class="footer-heading">ENLACES RÁPIDOS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">INICIO</a></li>
+                        <li><a href="#membresias">MEMBRESÍAS</a></li>
+                        <li><a href="#plataforma">ENTRENADORES</a></li>
+                        <li><a href="#pqr">PQR / AYUDA</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 2: Contacto Directo y Horarios -->
+                <div class="footer-col footer-center-col">
+                    <h4 class="footer-heading">CONTACTO DIRECTO</h4>
+                    <div class="footer-card-schedule">
+                        <div class="schedule-block">
+                            <h5>Horarios habituales</h5>
+                            <p><strong>11 SEDES:</strong></p>
+                            <p><strong>LUNES A VIERNES:</strong> 5:00 AM - 10:00 PM</p>
+                            <p><strong>SÁBADOS:</strong> 6:00 AM - 7:00 PM</p>
+                            <p><strong>DOMINGOS Y FESTIVOS:</strong> 7:00 AM - 4:00 PM</p>
+                        </div>
+                        <hr class="footer-divider">
+                        <div class="schedule-block">
+                            <h5>Horarios Extendidos</h5>
+                            <p><strong>SEDES:</strong> Indumil, Piamonte, 20 de Julio.</p>
+                            <p><strong>LUNES A VIERNES:</strong> 5:00 AM - 11:00 PM</p>
+                            <p><strong>SÁBADOS:</strong> 6:00 AM - 7:00 PM</p>
+                            <p><strong>DOMINGOS Y FESTIVOS:</strong> 7:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-info">
+                        <p><strong>CORREO:</strong> soporte@novagym.com</p>
+                        <p><strong>ATENCIÓN INMEDIATA:</strong> Botón o enlace a WhatsApp</p>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Redes Sociales -->
+                <div class="footer-col footer-right-col">
+                    <h4 class="footer-heading">REDES</h4>
+                    <div class="footer-social-icons">
+                        <a href="#" class="social-icon instagram" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-icon facebook" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-icon tiktok" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                        </a>
+                        <a href="#" class="social-icon whatsapp" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila inferior de derechos -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-logo-small">N<span class="logo-dot">O</span>VA</div>
+                    <p>2026 NOVA GYM. TODOS LOS DERECHOS RESERVADOS. | TÉRMINOS Y CONDICIONES | PRIVACIDAD</p>
+                </div>
+            </div>
+        </footer>
+</html>
