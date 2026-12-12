@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../config/app_theme.dart';
+import '../data/local_db.dart';
 
 class NovaHeader extends StatelessWidget implements PreferredSizeWidget {
   final bool showMenu;
@@ -37,19 +38,52 @@ class NovaHeader extends StatelessWidget implements PreferredSizeWidget {
 class NovaDrawer extends StatelessWidget {
   const NovaDrawer({super.key});
 
+  String _obtenerRolActual() {
+    final user = LocalDB.sesionActual;
+    if (user == null) return 'invitado';
+
+    final dynamic rawRol = (user as dynamic).rol;
+    final texto = (rawRol ?? 'cliente').toString().toLowerCase().trim();
+
+    if (texto.contains('recep')) return 'recepcion';
+    if (texto.contains('coach') || texto.contains('staff') || texto.contains('admin')) {
+      return 'staff';
+    }
+    return 'cliente';
+  }
+
   @override
   Widget build(BuildContext context) {
-    final rutas = [
-      {'titulo': 'Inicio', 'ruta': '/'},
-      {'titulo': 'Crear cuenta', 'ruta': '/registro'},
-      {'titulo': 'Registro exitoso', 'ruta': '/registro-exitoso'},
-      {'titulo': 'Iniciar sesión', 'ruta': '/login'},
-      {'titulo': 'Portal del cliente', 'ruta': '/cliente'},
-      {'titulo': 'Planes de membresía', 'ruta': '/planes'},
-      {'titulo': 'Recepción', 'ruta': '/recepcion'},
-      {'titulo': 'Dashboard', 'ruta': '/dashboard'},
-      {'titulo': 'Radicar solicitud', 'ruta': '/solicitud'},
-    ];
+    final rol = _obtenerRolActual();
+
+    List rutas = [];
+    if (rol == 'invitado') {
+      rutas = [
+        {'titulo': 'Inicio', 'ruta': '/'},
+        {'titulo': 'Crear cuenta', 'ruta': '/registro'},
+        {'titulo': 'Iniciar sesión', 'ruta': '/login'},
+        {'titulo': 'Planes de membresía', 'ruta': '/planes'},
+        {'titulo': 'Radicar solicitud', 'ruta': '/solicitud'},
+      ];
+    } else if (rol == 'recepcion') {
+      rutas = [
+        {'titulo': 'Recepción', 'ruta': '/recepcion'},
+        {'titulo': 'Dashboard', 'ruta': '/dashboard'},
+        {'titulo': 'Planes de membresía', 'ruta': '/planes'},
+      ];
+    } else if (rol == 'staff') {
+      rutas = [
+        {'titulo': 'Dashboard', 'ruta': '/dashboard'},
+        {'titulo': 'Recepción', 'ruta': '/recepcion'},
+        {'titulo': 'Planes de membresía', 'ruta': '/planes'},
+      ];
+    } else {
+      rutas = [
+        {'titulo': 'Portal del cliente', 'ruta': '/cliente'},
+        {'titulo': 'Planes de membresía', 'ruta': '/planes'},
+        {'titulo': 'Radicar solicitud', 'ruta': '/solicitud'},
+      ];
+    }
 
     return Drawer(
       backgroundColor: AppTheme.bgDark,
@@ -73,7 +107,7 @@ class NovaDrawer extends StatelessWidget {
                     style: const TextStyle(color: Colors.white, fontSize: 16),
                   ),
                   onTap: () {
-                    Navigator.pop(context); // Cierra el menú
+                    Navigator.pop(context);
                     Navigator.pushReplacementNamed(context, item['ruta']!);
                   },
                 )),
@@ -115,29 +149,66 @@ class NovaBottomNav extends StatelessWidget {
   final int currentIndex;
   const NovaBottomNav({super.key, required this.currentIndex});
 
+  String _obtenerRolActual() {
+    final user = LocalDB.sesionActual;
+    if (user == null) return 'invitado';
+
+    final dynamic rawRol = (user as dynamic).rol;
+    final texto = (rawRol ?? 'cliente').toString().toLowerCase().trim();
+
+    if (texto.contains('recep')) return 'recepcion';
+    if (texto.contains('coach') || texto.contains('staff') || texto.contains('admin')) {
+      return 'staff';
+    }
+    return 'cliente';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final rol = _obtenerRolActual();
+
+    List opciones = [];
+    if (rol == 'recepcion') {
+      opciones = [
+        {'label': 'Recepción', 'icon': Icons.point_of_sale, 'ruta': '/recepcion'},
+        {'label': 'Staff', 'icon': Icons.bar_chart, 'ruta': '/dashboard'},
+        {'label': 'Planes', 'icon': Icons.card_membership, 'ruta': '/planes'},
+      ];
+    } else if (rol == 'staff') {
+      opciones = [
+        {'label': 'Staff', 'icon': Icons.bar_chart, 'ruta': '/dashboard'},
+        {'label': 'Recepción', 'icon': Icons.point_of_sale, 'ruta': '/recepcion'},
+        {'label': 'Planes', 'icon': Icons.card_membership, 'ruta': '/planes'},
+      ];
+    } else {
+      opciones = [
+        {'label': 'Inicio', 'icon': Icons.home, 'ruta': '/cliente'},
+        {'label': 'Planes', 'icon': Icons.card_membership, 'ruta': '/planes'},
+      ];
+    }
+
+    final safeIndex = currentIndex < opciones.length ? currentIndex : 0;
+
     return BottomNavigationBar(
-      currentIndex: currentIndex,
+      currentIndex: safeIndex,
       backgroundColor: AppTheme.cardDark,
       selectedItemColor: AppTheme.pink,
       unselectedItemColor: Colors.white54,
       type: BottomNavigationBarType.fixed,
       onTap: (i) {
-        if (i == 0) Navigator.pushReplacementNamed(context, '/cliente');
-        if (i == 1) Navigator.pushReplacementNamed(context, '/planes');
-        if (i == 2) Navigator.pushReplacementNamed(context, '/dashboard');
-        if (i == 3) Navigator.pushReplacementNamed(context, '/recepcion');
+        final destino = opciones[i]['ruta'] as String;
+        Navigator.pushReplacementNamed(context, destino);
       },
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Inicio'),
-        BottomNavigationBarItem(icon: Icon(Icons.card_membership), label: 'Planes'),
-        BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Staff'),
-        BottomNavigationBarItem(icon: Icon(Icons.point_of_sale), label: 'Recepción'),
-      ],
+      items: opciones
+          .map((op) => BottomNavigationBarItem(
+                icon: Icon(op['icon'] as IconData),
+                label: op['label'] as String,
+              ))
+          .toList(),
     );
   }
 }
+
 class NovaTitle extends StatelessWidget {
   final String linea1;
   final String linea2;

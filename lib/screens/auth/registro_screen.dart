@@ -30,6 +30,15 @@ class _RegistroScreenState extends State<RegistroScreen> {
     _planElegido = null;
   }
 
+  @override
+  void dispose() {
+    _nombre.dispose();
+    _email.dispose();
+    _pass.dispose();
+    _confirmPass.dispose();
+    super.dispose();
+  }
+
   void _registrar() {
     if (_nombre.text.trim().isEmpty || _email.text.trim().isEmpty || _pass.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(

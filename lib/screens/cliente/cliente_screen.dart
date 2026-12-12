@@ -19,13 +19,12 @@ class _ClienteScreenState extends State<ClienteScreen> {
 
     setState(() {
       if (user.diasEntrenados < 6) user.diasEntrenados++;
-      user.caloriasQuemadas += 280;
       final siguienteRutina = _rutinas[user.asistencias.length % _rutinas.length];
       user.asistencias.insert(0, '$siguienteRutina (Hoy)');
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('¡Entrenamiento registrado! +280 KCAL')),
+      const SnackBar(content: Text('¡Entrenamiento registrado!')),
     );
   }
 
@@ -34,9 +33,8 @@ class _ClienteScreenState extends State<ClienteScreen> {
     final user = LocalDB.sesionActual;
     final nombre = user?.nombre ?? 'USUARIO';
     final plan = user?.plan ?? 'Sin plan activo';
-    final dias = user?.diasEntrenados ?? 1;
-    final kcal = user?.caloriasQuemadas ?? 155;
-    final asistencias = user?.asistencias ?? ['Pierna', 'Espalda', 'Pecho'];
+    final dias = user?.diasEntrenados ?? 0;
+    final asistencias = user?.asistencias ?? [];
 
     return Scaffold(
       appBar: const NovaHeader(),
@@ -106,7 +104,7 @@ class _ClienteScreenState extends State<ClienteScreen> {
             children: [
               Expanded(child: _MetricCard('$dias/6 DÍAS', 'Completados')),
               const SizedBox(width: 12),
-              Expanded(child: _MetricCard('$kcal KCAL', 'Quemadas')),
+              Expanded(child: _MetricCard('${asistencias.length}', 'Asistencias')),
             ],
           ),
           const SizedBox(height: 18),

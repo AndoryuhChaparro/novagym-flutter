@@ -54,6 +54,17 @@ class LocalDB {
     }
     usuarios.add(u);
     sesionActual = u;
+
+    if (u.rol.toLowerCase() == 'cliente') {
+      final partes = u.plan.split(' - ');
+      historialPagos.insert(0, {
+        'cliente': u.nombre,
+        'plan': partes.isNotEmpty ? partes[0] : u.plan,
+        'monto': partes.length > 1 ? partes[1] : '',
+      });
+      ingresosHoy++;
+    }
+
     return true;
   }
 

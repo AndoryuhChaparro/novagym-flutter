@@ -15,7 +15,23 @@ class DashboardScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const NovaTitle(linea1: 'VAMOS CON TODO,', linea2: 'USUARIO!', fontSize: 26),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Expanded(
+                child: NovaTitle(linea1: 'VAMOS CON TODO,', linea2: 'USUARIO!', fontSize: 26),
+              ),
+              IconButton(
+                tooltip: 'Cerrar sesión',
+                icon: const Icon(Icons.logout, color: AppTheme.pink),
+                onPressed: () {
+                  LocalDB.logout();
+                  Navigator.pushReplacementNamed(context, '/login');
+                },
+              ),
+            ],
+          ),
           const SizedBox(height: 16),
           Row(
             children: [
